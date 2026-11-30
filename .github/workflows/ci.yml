@@ -60,7 +60,7 @@ jobs:
   ci:
     uses: awcodes/.github/.github/workflows/filament-plugin.yml@ad63f1536b965fed92274516cb81f172b1d60e1a # v1.4.3
     with:
-      # Filament 5 only, per the POC scope.
+      # Filament 5 only.
       matrix: |
         [
           {"php":"8.5","laravel":"13.*","filament":"5.*","testbench":"11.*","dependencies":"prefer-stable"},

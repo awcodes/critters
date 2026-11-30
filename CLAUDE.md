@@ -2,7 +2,7 @@
 
 ## What this is
 
-Critters (`awcodes/critters`, namespace `Awcodes\Critters`) adds small animated companions to Filament 5 panels. It is a **proof of concept** built to the spec in `plans/critters-agent-spec-v3.md` (local only, never committed). Milestone evidence, verified integration points, and deviations go in `docs/poc-findings.md`. Update it at every milestone.
+Critters (`awcodes/critters`, namespace `Awcodes\Critters`) adds small animated companions to Filament 5 panels. It started as a proof of concept built to the spec in `plans/critters-agent-spec-v3.md` (local only, never committed) and is now stable. User documentation lives in `docs/` (the awcodes docs hub format: `docs/docs.yml` plus Markdown pages); keep it in step with behavior and API changes.
 
 ## Commands
 
@@ -40,7 +40,7 @@ Gotchas:
 - Safety decisions (walk aside, hit-target enable) only use fresh control geometry (`environment.hasFreshUnsafe()`); never act on stale rects.
 - `behaviors/` pick intents and never touch the DOM. `environments/` own geometry and measure only when invalidated. `renderers/` write styles only and never read layout.
 - `environments/BaseEnvironment` holds shared invalidation, observers and control geometry; `PanelEnvironment` (ledges) and `AmbientEnvironment` (one region, 2D, no surfaces) extend it. `CrittersRuntime.createEnvironment()` is the only place that branches on `config.environment`.
-- Built-ins (cat + wander, fish + swim) are registered in `critters.js`. `runtime/api.js` is the experimental extension point: `window.Critters.registerCreature/registerBehavior` plus the `window.CrittersRegistrations` queue and `critters:init` event; late registrations mount a waiting panel.
+- Built-ins (cat + wander, fish + swim) are registered in `critters.js`. `runtime/api.js` is the public extension point: `window.Critters.registerCreature/registerBehavior` plus the `window.CrittersRegistrations` queue and `critters:init` event; late registrations mount a waiting panel.
 - **Choosing a critter** (no database): `choices()` (PHP) sends the offered names plus built-in sprite URLs in the config. `ui/CreaturePicker.js` is a native modal `<dialog>` opened by the "Change critter" user-menu item (`window.Critters.choose()`). The runtime stores the pick in localStorage (`critters:<panel>:creature`, beside `:hidden`) and applies it in `sync()` via `withChoice()`, only if it's still offered. `ensureSprite()` injects the chosen sprite's `<link>` into `<head>`.
 - **Text is translatable**: everything user-facing lives in `resources/lang/en/critters.php` (`critters::critters.*`). PHP translates the menu labels and sends `strings` (with `:creature` placeholders) and `names` (built-in title/label) in the config. The JS uses `runtime.text()` and `runtime.nameOf()`, with English fallbacks in `DEFAULT_STRINGS`. Never hard-code user-facing English in JS.
 - Filament's Tailwind reset zeroes margins on everything; anything relying on UA defaults (e.g. `<dialog>` centring via `margin: auto`) must restore them.

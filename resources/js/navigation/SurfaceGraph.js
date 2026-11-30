@@ -13,7 +13,7 @@ export function standingRange(ledge, size) {
 }
 
 /**
- * The only connection type in the POC: a hop between two ledges within reach. Returns
+ * The only connection type: a hop between two ledges within reach. Returns
  * landing spots on other ledges reachable from `x` on `from`, preferring to land ahead.
  */
 export function hopTargets(ledges, from, x, size, direction, limits = HOP_LIMITS) {
