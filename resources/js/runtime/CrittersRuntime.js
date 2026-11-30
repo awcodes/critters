@@ -18,9 +18,10 @@ const OBSTRUCTION_POLL_MS = 200
 
 /** English fallbacks; the panel sends translated `strings` in its config. */
 const DEFAULT_STRINGS = {
+    menuPet: 'Pet :creature',
     pickerTitle: 'Choose your critter',
     pickerClose: 'Close',
-    petted: 'You petted :creature.',
+    petted: 'You pet :creature.',
     hidden: 'Critters hidden.',
     shown: 'Critters shown.',
     nowShowing: 'Now showing :creature.',
@@ -239,9 +240,26 @@ export class CrittersRuntime {
         this.destroy()
         this.mount(this.withChoice(serverConfig)).start()
         this.stats.reconfigurations++
+        this.updateText()
         this.announce(this.text(wasHidden ? 'shownAndNowShowing' : 'nowShowing', label))
 
         return this
+    }
+
+    /**
+     * Server-rendered text that names the creature (`[data-critters-text="<key>"]`, such as
+     * the "Pet …" user-menu item) can't know this browser's pick, so it's rewritten here.
+     */
+    updateText() {
+        if (!this.config) return
+
+        const { label } = this.nameOf(this.config.creature)
+
+        this.doc.querySelectorAll('[data-critters-text]').forEach((element) => {
+            const text = this.text(element.dataset.crittersText, label)
+
+            if (element.textContent !== text) element.textContent = text
+        })
     }
 
     /** Translated text from the panel (English fallback), with `:creature` filled in. */
@@ -371,8 +389,13 @@ export class CrittersRuntime {
             return this.destroy()
         }
 
-        const config = this.withChoice(serverConfig)
+        this.reconcile(this.withChoice(serverConfig))
+        this.updateText()
 
+        return this
+    }
+
+    reconcile(config) {
         if (!this.isMounted) {
             return this.mount(config).start()
         }

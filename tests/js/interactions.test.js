@@ -243,7 +243,7 @@ describe('runtime safety controls', () => {
         runtime.pet()
         vi.advanceTimersByTime(100)
 
-        expect(status.textContent).toBe('You petted the cat.')
+        expect(status.textContent).toBe('You pet the cat.')
         vi.useRealTimers()
     })
 

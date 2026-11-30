@@ -234,7 +234,10 @@ it('names built-in creatures naturally in the pet control', function (string $cr
     Filament::setCurrentPanel('admin');
     Filament::getCurrentPanel()->getPlugin('critters')->creature($creature);
 
-    expect(Filament::getCurrentPanel()->getUserMenuItems()['critters-pet']->getLabel())->toBe($label);
+    $html = Filament::getCurrentPanel()->getUserMenuItems()['critters-pet']->getLabel()->toHtml();
+
+    // Marked so the browser can rename it when a person has picked another creature.
+    expect($html)->toBe('<span data-critters-text="menuPet">' . e($label) . '</span>');
 })->with([
     ['cat', 'Pet the cat'],
     ['sparky', 'Pet Sparky'],
@@ -276,7 +279,7 @@ it('sends translated text and creature names to the browser', function (): void 
     expect($config['strings'])->toMatchArray([
         'pickerTitle' => 'Choose your critter',
         'pickerClose' => 'Close',
-        'petted' => 'You petted :creature.',
+        'petted' => 'You pet :creature.',
         'nowShowing' => 'Now showing :creature.',
     ])
         ->and($config['names'])->toBe([
@@ -302,7 +305,7 @@ it('follows the application locale', function (): void {
     $panel = Filament::getCurrentPanel();
     $config = $panel->getPlugin('critters')->getConfig();
 
-    expect($panel->getUserMenuItems()['critters-pet']->getLabel())->toBe('Streichle die Katze')
+    expect(strip_tags($panel->getUserMenuItems()['critters-pet']->getLabel()->toHtml()))->toBe('Streichle die Katze')
         ->and($panel->getUserMenuItems()['critters-choose']->getLabel())->toBe('Tier wechseln')
         ->and($config['strings']['pickerTitle'])->toBe('Wähle dein Tierchen')
         ->and($config['strings']['petted'])->toBe('Du hast :creature gestreichelt.')

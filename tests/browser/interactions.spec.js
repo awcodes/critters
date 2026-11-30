@@ -56,7 +56,7 @@ test('clicking the cat pets it and the click never reaches the page', async ({ p
 
     await expect(cat(page)).toHaveAttribute('data-critters-action', 'pet')
     await expect(page.locator('.critters-heart')).toHaveCount(1)
-    await expect(page.locator('.critters-status')).toHaveText('You petted the cat.')
+    await expect(page.locator('.critters-status')).toHaveText('You pet the cat.')
     expect(await rt(page, () => window.__pageClicks)).toBe(0)
 })
 
@@ -226,7 +226,7 @@ test('the user menu pets the cat by keyboard', async ({ page }) => {
     await page.keyboard.press('Enter')
 
     await expect(cat(page)).toHaveAttribute('data-critters-action', 'pet')
-    await expect(page.locator('.critters-status')).toHaveText('You petted the cat.')
+    await expect(page.locator('.critters-status')).toHaveText('You pet the cat.')
 })
 
 test('critters hide while a dropdown or modal is open and come back after', async ({ page }) => {
