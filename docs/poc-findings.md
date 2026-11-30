@@ -577,6 +577,13 @@ That they surfaced at all argues for keeping the real-browser suite as the prima
 - **Reproducible:** `bin/sprites/build.py` rebuilds every strip and `builtins.js` from the sheet. It validates before installing anything, and its output is byte-identical to the committed sprites. See `bin/sprites/README.md`.
 - **Still open:** this resolves "production artwork" from the M6 entry criteria only as far as the sheet's art goes. The motion of each animation hasn't been reviewed by eye beyond still frames and the browser tests, and a pixel artist's pass would improve frame-to-frame consistency.
 
+## Post-POC: scruffy Sparky
+
+- `sparky` is now a scruffier Sparky; the original is kept as `sparky-clean` ("Clean Sparky"). Both appear in the critter picker.
+- **Method:** derived, not redrawn. `bin/sprites/scruff.py` takes the clean strip and, on its 48 px grid, pushes pointed fur tufts out through the outline (never the feet), scratches a few dark ticks into the orange coat, and dulls the cream. The goggles, bandana, poses and face are unchanged. `build.py` derives it during the normal rebuild (`DERIVED` in `creatures.py`), so both strips are still byte-reproducible from the sheet.
+- **Rejected first attempt:** a procedural redraw that closely followed the branded artwork (lanky, toothy, spiky) didn't match the other critters' look. Editing the existing strip kept the family resemblance.
+- **Known trade-off:** tufts are placed per frame, so they shift slightly between frames (a hand-drawn "boil"). They could be pinned to body positions if that proves distracting.
+
 ## Deviations from the spec
 
 - Critters are not rendered on Filament auth pages (login and similar). The spec does not mention them, and a companion before sign-in adds nothing.

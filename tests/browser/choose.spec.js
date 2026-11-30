@@ -22,7 +22,7 @@ test('a person switches critters from the user menu by keyboard', async ({ page 
 
     const options = picker(page).locator('[data-critters-choice]')
 
-    await expect(options).toHaveText(['Cat', 'Dog', 'Lizard', 'Sparky', 'Atlas', 'Barney'])
+    await expect(options).toHaveText(['Cat', 'Dog', 'Lizard', 'Sparky', 'Clean Sparky', 'Atlas', 'Barney'])
 
     // Centred on the page (Filament's CSS reset removes the browser's default centring).
     const box = await picker(page).boundingBox()
@@ -36,7 +36,7 @@ test('a person switches critters from the user menu by keyboard', async ({ page 
     // Previews use the real sprites.
     expect(await picker(page).locator('[data-critters-choice="sparky"] .critters-picker-sprite').evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^url\("data:image\/png/)
 
-    await picker(page).getByRole('button', { name: 'Sparky' }).focus()
+    await picker(page).getByRole('button', { name: 'Sparky', exact: true }).focus()
     await page.keyboard.press('Enter')
 
     await expect(picker(page)).toHaveCount(0)

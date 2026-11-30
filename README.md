@@ -26,7 +26,7 @@ $panel->plugins([
 
 ## Creatures
 
-Seven creatures are built in: `cat`, `dog`, `lizard`, `fish` (for ambient mode), and Filament's mascots `sparky`, `atlas` and `barney`. Each has walk (or swim), idle, sleep, pet and carried animations. A page only downloads the sprite of the creature it shows.
+Eight creatures are built in: `cat`, `dog`, `lizard`, `fish` (for ambient mode), and Filament's mascots `sparky`, `atlas` and `barney`. `sparky` is a scruffy take on the mascot; `sparky-clean` is the tidier original. Each has walk (or swim), idle, sleep, pet and carried animations. A page only downloads the sprite of the creature it shows.
 
 ## Configuration
 

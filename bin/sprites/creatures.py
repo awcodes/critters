@@ -2,7 +2,8 @@
 Everything that describes the built-in creatures, in one place.
 
 `SHEET_ROWS` locates each creature's card on the source sheet ("Critters Runtime Sprite
-Sheet.png"); `CREATURES` holds the runtime settings written into builtins.js.
+Sheet.png"); `DERIVED` builds a creature from another one's strip instead of the sheet;
+`CREATURES` holds the runtime settings written into builtins.js.
 """
 
 FRAME_COUNT = 14
@@ -23,6 +24,7 @@ CREATURES = {
     'lizard': dict(title='Lizard', label='the lizard', kind=LAND, cell=96, speed=28, behavior='wander'),
     'fish': dict(title='Fish', label='the fish', kind=SWIM, cell=96, speed=30, behavior='swim'),
     'sparky': dict(title='Sparky', label='Sparky', kind=LAND, cell=96, speed=40, behavior='wander'),
+    'sparky-clean': dict(title='Clean Sparky', label='Clean Sparky', kind=LAND, cell=96, speed=40, behavior='wander'),
     'atlas': dict(title='Atlas', label='Atlas', kind=LAND, cell=128, speed=32, behavior='wander'),
     'barney': dict(title='Barney', label='Barney', kind=LAND, cell=96, speed=30, behavior='wander'),
 }
@@ -33,11 +35,16 @@ SHEET_ROWS = {
     'dog': dict(rows=(227, 319)),
     'lizard': dict(rows=(332, 416)),
     'fish': dict(rows=(431, 513)),
-    'sparky': dict(rows=(525, 609)),
+    'sparky-clean': dict(rows=(525, 609)),
     # Idle 5-6 carry the sheet's alert marks, drawn touching the head so the automatic
     # filter keeps them. Erase boxes are in output-cell pixels, clear of ossicones and head.
     'atlas': dict(rows=(623, 727), erase={5: [(74, 18, 96, 39)], 6: [(74, 18, 96, 39)]}),
     'barney': dict(rows=(742, 842)),
+}
+
+# Creatures made from another creature's strip (see scruff.py), not from the sheet.
+DERIVED = {
+    'sparky': dict(source='sparky-clean', seed=7),
 }
 
 # Every creature is shown at the same pixel scale.

@@ -30,7 +30,7 @@ class CrittersPlugin implements Plugin
      * Built-in creatures; each sprite ships as its own stylesheet. Their names live in
      * resources/lang (`critters::critters.creatures.<name>`).
      */
-    public const array BUILT_IN_CREATURES = ['cat', 'dog', 'lizard', 'fish', 'sparky', 'atlas', 'barney'];
+    public const array BUILT_IN_CREATURES = ['cat', 'dog', 'lizard', 'fish', 'sparky', 'sparky-clean', 'atlas', 'barney'];
 
     protected bool | Closure $isEnabled = true;
 
@@ -138,7 +138,7 @@ class CrittersPlugin implements Plugin
     }
 
     /**
-     * A built-in creature (cat, dog, lizard, fish, sparky, atlas, barney) or one registered
+     * A built-in creature (cat, dog, lizard, fish, sparky, sparky-clean, atlas, barney) or one registered
      * from JavaScript. A closure is evaluated per request, e.g. to let each user pick.
      */
     public function creature(string | Closure $creature): static

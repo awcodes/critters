@@ -5,7 +5,8 @@ Rebuild the built-in creature sprites from the concept sheet.
 
 Run from the repository root. Steps:
 
-1. Extract and clean each creature's 14 frames into a palette PNG strip.
+1. Extract and clean each creature's 14 frames into a palette PNG strip, then derive the
+   variants in `DERIVED` (e.g. the scruffy Sparky) from their source strips.
 2. Describe each strip (JSON, preview GIF) and draw a contact sheet in the work directory.
 3. Validate every strip; stop without touching the repository if any check fails.
 4. Install the strips into resources/sprites/ and regenerate resources/js/creatures/builtins.js.
@@ -18,9 +19,10 @@ import sys
 from pathlib import Path
 
 from builtins_js import render
-from creatures import CREATURES
+from creatures import CREATURES, DERIVED
 from describe import describe, write_contact_sheet, write_json, write_preview
 from extract import build_strip, load_sheet
+from scruff import scruff
 from validate import validate_all
 
 SPRITES = Path('resources/sprites')
@@ -42,7 +44,14 @@ def main():
     strips, descriptions = {}, {}
 
     for name in CREATURES:
-        strips[name] = strip = build_strip(name, sheet)
+        if name not in DERIVED:
+            strips[name] = build_strip(name, sheet)
+
+    for name, recipe in DERIVED.items():
+        strips[name] = scruff(strips[recipe['source']], recipe['seed'])
+
+    for name in CREATURES:
+        strip = strips[name]
         strip.save(work / f'{name}.png', optimize=True)
         descriptions[name] = data = describe(name, strip)
         write_json(data, work / f'{name}.json')

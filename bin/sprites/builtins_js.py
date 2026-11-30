@@ -19,6 +19,10 @@ HEADER = """/**
 """
 
 
+def js_key(name):
+    return name if name.isidentifier() else f"'{name}'"
+
+
 def _object(values):
     return '{ ' + ', '.join(f'{key}: {value}' for key, value in values.items()) + ' }'
 
@@ -33,7 +37,7 @@ def render(descriptions):
         scale = size / cell
 
         lines += [
-            f'    {name}: {{',
+            f'    {js_key(name)}: {{',
             f"        title: '{settings['title']}',",
             f"        label: '{settings['label']}',",
             f'        width: {size},',

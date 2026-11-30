@@ -31,6 +31,7 @@ If any check fails, **nothing is installed**. Running it again on the same sheet
 ## Changing things
 
 - **Creature settings** (label, speed, behavior, cell size) and the frame-to-animation mapping live in `creatures.py`. Never edit `builtins.js` by hand.
+- **Derived creatures** (`DERIVED` in `creatures.py`) are built from another creature's strip instead of the sheet. `sparky` is `sparky-clean` run through `scruff.py`: pointed fur tufts pushed out through the outline, a few dark scratches in the coat, and dingier cream. Change its `seed` (or the densities in `scruff.py`) for a different layout. To preview without installing: `.venv-sprites/bin/python bin/sprites/scruff.py resources/sprites/sparky-clean.png build/sprites/sparky.png`.
 - **Manual fixes** go in `SHEET_ROWS[...]['erase']`, as boxes in output-cell pixels per frame. Atlas uses one for the alert marks the sheet draws touching his head.
 - **A new built-in creature** needs:
   - a row on the sheet;

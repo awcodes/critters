@@ -31,6 +31,7 @@ return [
         'lizard' => ['title' => 'Lizard', 'label' => 'the lizard'],
         'fish' => ['title' => 'Fish', 'label' => 'the fish'],
         'sparky' => ['title' => 'Sparky', 'label' => 'Sparky'],
+        'sparky-clean' => ['title' => 'Clean Sparky', 'label' => 'Clean Sparky'],
         'atlas' => ['title' => 'Atlas', 'label' => 'Atlas'],
         'barney' => ['title' => 'Barney', 'label' => 'Barney'],
     ],

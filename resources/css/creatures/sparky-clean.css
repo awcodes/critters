@@ -1,0 +1,4 @@
+/* Built-in sparky-clean sprite strip, inlined at build time. The plugin links this stylesheet only on pages showing this creature. */
+.critters-skin-sparky-clean {
+    background-image: url(../../sprites/sparky-clean.png);
+}
