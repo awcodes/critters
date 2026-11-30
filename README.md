@@ -2,7 +2,7 @@
 
 Small animated companions for Filament panels: a creature that wanders along safe parts of the interface, naps, reacts when you pet it, and can be picked up and moved out of the way.
 
-> **Status: proof of concept.** Not released, and the API is experimental. Progress, verified integration points, and limitations are recorded in [docs/poc-findings.md](docs/poc-findings.md).
+Full documentation is in [docs/](docs/index.md).
 
 ## Requirements
 
@@ -91,7 +91,7 @@ CrittersPlugin::make()
 <div data-critters-region="tank" style="height: 320px"></div>
 ```
 
-## Custom creatures and behaviors (experimental)
+## Custom creatures and behaviors
 
 Register your own creatures from your application's JavaScript. Load the file as a normal Filament asset; it can load before or after Critters:
 
@@ -124,7 +124,7 @@ $panel->assets([Js::make('my-critters', resource_path('js/my-critters.js'))]);
 CrittersPlugin::make()->creature('tabby');
 ```
 
-Missing optional animations fall back (`pet`, `carried`, `sleep` → `idle`; `walk` ⇄ `swim`). Behaviors can be registered with `Critters.registerBehavior(name, Class)`; see `docs/poc-findings.md` (M5) for the current contract. These APIs are experimental and may change.
+Missing optional animations fall back (`pet`, `carried`, `sleep` → `idle`; `walk` ⇄ `swim`). Behaviors can be registered with `Critters.registerBehavior(name, Class)`; see [Custom creatures](docs/custom-creatures.md#register-a-behavior) for the contract.
 
 ## Sprite requirements
 
@@ -146,9 +146,8 @@ npm run test:browser    # browser tests against the workbench (Chromium)
 
 ## Known limitations
 
-- Proof of concept: the placeholder artwork is temporary, and the JavaScript extension API is experimental.
 - Touch-only devices are off by default until mobile behavior is verified.
-- Surface discovery relies on a few Filament v5 class names; see the decision section in [docs/poc-findings.md](docs/poc-findings.md) for the list and the other open items.
+- Surface discovery relies on a few Filament v5 class names; see [Known limitations](docs/index.md#known-limitations) for the list.
 
 ## License
 

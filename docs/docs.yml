@@ -1,0 +1,11 @@
+version: 1
+
+title: Critters
+
+navigation:
+  - index
+  - installation
+  - configuration
+  - usage
+  - custom-creatures
+  - javascript-api

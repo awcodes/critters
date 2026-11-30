@@ -1,5 +1,5 @@
 /**
- * The experimental public surface on `window.Critters`, and the registration handshake
+ * The public surface on `window.Critters`, and the registration handshake
  * for consumer scripts, which may load before or after Critters:
  *
  *   (window.CrittersRegistrations ||= []).push((Critters) => {

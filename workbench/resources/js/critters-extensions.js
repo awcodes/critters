@@ -5,7 +5,7 @@
  */
 ;(function () {
     /**
-     * An external behavior implementing the experimental behavior contract from scratch
+     * An external behavior implementing the behavior contract from scratch
      * (no core classes): start(), update(delta), transition(action, { duration }),
      * blocked(side), the `intent` getter, a writable `direction`, `movingAction`, and
      * optionally chooseHop(options, context).

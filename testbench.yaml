@@ -8,6 +8,7 @@ providers:
   - Workbench\App\Providers\Filament\AquariumPanelProvider
   - Workbench\App\Providers\Filament\CustomPanelProvider
   - Workbench\App\Providers\Filament\ZooPanelProvider
+  - Workbench\App\Providers\Filament\DemoPanelProvider
 
 seeders:
   - Workbench\Database\Seeders\DatabaseSeeder

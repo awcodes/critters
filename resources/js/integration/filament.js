@@ -7,7 +7,7 @@
  *
  * Surfaces and overlays: the verified Filament v5 selectors creatures may treat as
  * ledges, the fixed chrome they must never stand under, and the open overlays they hide
- * behind. See docs/poc-findings.md (M3, M4).
+ * behind. These are Filament markup details, not a documented API (see docs/index.md).
  */
 export const filamentSurfaces = {
     selectors: [

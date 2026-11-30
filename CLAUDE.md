@@ -2,7 +2,7 @@
 
 ## What this is
 
-Critters (`awcodes/critters`, namespace `Awcodes\Critters`) adds small animated companions to Filament 5 panels. It is a **proof of concept** built to the spec in `plans/critters-agent-spec-v3.md` (local only, never committed). Milestone evidence, verified integration points, and deviations go in `docs/poc-findings.md`. Update it at every milestone.
+Critters (`awcodes/critters`, namespace `Awcodes\Critters`) adds small animated companions to Filament 5 panels. It started as a proof of concept built to the spec in `plans/critters-agent-spec-v3.md` (local only, never committed) and is now stable. User documentation lives in `docs/` (the awcodes docs hub format: `docs/docs.yml` plus Markdown pages); keep it in step with behavior and API changes.
 
 ## Commands
 
@@ -15,6 +15,7 @@ npm test                # vitest unit tests (jsdom), tests/js
 npm run test:browser    # playwright, tests/browser (serves the workbench on :8765 if not running)
 node tests/browser/perf.measure.js     # manual perf counters + screenshots (starts the workbench if needed)
 node tests/browser/memory.measure.js   # manual leak + frame-interval check (--headed for a visible browser)
+composer focus          # docs screenshots (docs/assets) and share cards (art/) from focus.php; run composer build first
 ```
 
 Gotchas:
@@ -22,6 +23,7 @@ Gotchas:
 - `post-autoload-dump` purges the workbench skeleton (wipes the DB). Run `composer build` again afterwards.
 - Filament rate-limits logins to 5/minute. Browser tests sign in once in `tests/browser/auth.setup.js` and share the session.
 - After changing JS, rebuild **and** republish (`filament:assets`), or the workbench serves the stale bundle.
+- `focus.php` poses creatures through `window.Critters.runtime` (Focus forces reduced motion and freezes the clock). Regenerate screenshots after UI or sprite changes; two runs must produce identical files.
 
 ## Architecture rules
 
@@ -40,7 +42,7 @@ Gotchas:
 - Safety decisions (walk aside, hit-target enable) only use fresh control geometry (`environment.hasFreshUnsafe()`); never act on stale rects.
 - `behaviors/` pick intents and never touch the DOM. `environments/` own geometry and measure only when invalidated. `renderers/` write styles only and never read layout.
 - `environments/BaseEnvironment` holds shared invalidation, observers and control geometry; `PanelEnvironment` (ledges) and `AmbientEnvironment` (one region, 2D, no surfaces) extend it. `CrittersRuntime.createEnvironment()` is the only place that branches on `config.environment`.
-- Built-ins (cat + wander, fish + swim) are registered in `critters.js`. `runtime/api.js` is the experimental extension point: `window.Critters.registerCreature/registerBehavior` plus the `window.CrittersRegistrations` queue and `critters:init` event; late registrations mount a waiting panel.
+- Built-ins (cat + wander, fish + swim) are registered in `critters.js`. `runtime/api.js` is the public extension point: `window.Critters.registerCreature/registerBehavior` plus the `window.CrittersRegistrations` queue and `critters:init` event; late registrations mount a waiting panel.
 - **Choosing a critter** (no database): `choices()` (PHP) sends the offered names plus built-in sprite URLs in the config. `ui/CreaturePicker.js` is a native modal `<dialog>` opened by the "Change critter" user-menu item (`window.Critters.choose()`). The runtime stores the pick in localStorage (`critters:<panel>:creature`, beside `:hidden`) and applies it in `sync()` via `withChoice()`, only if it's still offered. `ensureSprite()` injects the chosen sprite's `<link>` into `<head>`.
 - **Text is translatable**: everything user-facing lives in `resources/lang/en/critters.php` (`critters::critters.*`). PHP translates the menu labels and sends `strings` (with `:creature` placeholders) and `names` (built-in title/label) in the config. The JS uses `runtime.text()` and `runtime.nameOf()`, with English fallbacks in `DEFAULT_STRINGS`. Never hard-code user-facing English in JS.
 - Filament's Tailwind reset zeroes margins on everything; anything relying on UA defaults (e.g. `<dialog>` centring via `margin: auto`) must restore them.
@@ -51,7 +53,7 @@ Gotchas:
 
 ## Workbench
 
-Six panels: `zoo` (preview any built-in land creature with `/zoo?critter=<name>`, via a `creature()` closure), `admin` (SPA + cat, collapsible sidebar), `classic` (no SPA, cat, `interactive(false)`), `plain` (SPA, no Critters), `aquarium` (ambient fish in `[data-critters-region="tank"]`), `custom` (tabby + zoomies registered from `workbench/resources/js/critters-extensions.js`, sprite served by a workbench route). `/admin/surfaces` is the surface-navigation fixture (markers, adapter section, rejected marked button, removable shelf, Livewire form).
+Seven panels: `demo` (a fixed "Acme" dashboard for Focus screenshots and share cards; no tests use it, so change it freely), `zoo` (preview any built-in land creature with `/zoo?critter=<name>`, via a `creature()` closure), `admin` (SPA + cat, collapsible sidebar), `classic` (no SPA, cat, `interactive(false)`), `plain` (SPA, no Critters), `aquarium` (ambient fish in `[data-critters-region="tank"]`), `custom` (tabby + zoomies registered from `workbench/resources/js/critters-extensions.js`, sprite served by a workbench route). `/admin/surfaces` is the surface-navigation fixture (markers, adapter section, rejected marked button, removable shelf, Livewire form).
 
 Browser-test tips: `/admin` fades `.fi-main-ctn` in, so wait for `opacity: 1` (or for the expected ledges) before measuring. Use `.critters-status`, not `getByRole('status')`, because Filament notifications also have `role=status`.
 
