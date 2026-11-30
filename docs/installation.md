@@ -9,7 +9,7 @@ description: Install Critters and register its plugin on a Filament panel.
 
 | Filament version | Package version |
 | --- | --- |
-| 5.x | 1.x |
+| 4.x, 5.x | 1.x |
 
 Critters requires PHP 8.3 or later and `filament/filament`.
 
