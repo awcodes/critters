@@ -7,6 +7,9 @@ description: Critters adds small animated companions to Filament panels.
 
 Critters adds a small animated companion to your Filament panels. The creature wanders along safe parts of the interface, naps, reacts when you pet it, and can be picked up and moved out of the way. It never gets between people and the controls they're using.
 
+![A Filament dashboard with the cat sitting on top of the Orders card](assets/panel-light.png#gh-light-mode-only)
+![A Filament dashboard with the cat sitting on top of the Orders card](assets/panel-dark.png#gh-dark-mode-only)
+
 ## Built-in creatures
 
 Eight creatures are built in:
@@ -14,6 +17,9 @@ Eight creatures are built in:
 - `cat`, `dog` and `lizard`;
 - `fish`, for ambient mode;
 - Filament's mascots `sparky`, `atlas` and `barney`. `sparky` is a scruffy take on the mascot, and `sparky-clean` is the tidier original.
+
+![The "Choose your critter" picker showing the cat, dog, lizard, Sparky, Clean Sparky, Atlas and Barney](assets/picker-light.png#gh-light-mode-only)
+![The "Choose your critter" picker showing the cat, dog, lizard, Sparky, Clean Sparky, Atlas and Barney](assets/picker-dark.png#gh-dark-mode-only)
 
 Each one has walk (or swim), idle, sleep, pet and carried animations. A page downloads only the sprite of the creature it shows.
 

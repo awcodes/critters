@@ -33,7 +33,12 @@ CrittersPlugin::make()
 
 ## Choosing a critter
 
-People can switch critters from the user menu: **Change critter** opens a small, keyboard-accessible picker. Their choice is remembered **in their browser, per panel**, so no database or migration is needed. The trade-off is that the choice doesn't follow them to another browser or device.
+People can switch critters from the user menu: **Change critter** opens a small, keyboard-accessible picker.
+
+![The "Choose your critter" picker showing the cat, dog, lizard, Sparky, Clean Sparky, Atlas and Barney](assets/picker-light.png#gh-light-mode-only)
+![The "Choose your critter" picker showing the cat, dog, lizard, Sparky, Clean Sparky, Atlas and Barney](assets/picker-dark.png#gh-dark-mode-only)
+
+Their choice is remembered **in their browser, per panel**, so no database or migration is needed. The trade-off is that the choice doesn't follow them to another browser or device.
 
 By default, panels offer every built-in land creature, and ambient panels offer none. To change that:
 

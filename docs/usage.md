@@ -12,6 +12,9 @@ description: How people interact with Critters creatures, and how to control the
 - The **user menu** has *Pet the cat* and *Hide or show critters*, so both work from the keyboard. Hiding is remembered per panel in that browser.
 - With reduced motion enabled, creatures stay still, but they can still be petted and moved.
 
+![The Filament user menu with the Pet the cat, Change critter and Hide or show critters items](assets/user-menu-light.png#gh-light-mode-only)
+![The Filament user menu with the Pet the cat, Change critter and Hide or show critters items](assets/user-menu-dark.png#gh-dark-mode-only)
+
 ## Staying out of the way
 
 Creatures never block the interface:
@@ -22,7 +25,12 @@ Creatures never block the interface:
 
 ## Surfaces
 
-In a panel, creatures walk along the bottom of the viewport and hop onto contained Filament sections. You can opt other elements in or out with data attributes:
+In a panel, creatures walk along the bottom of the viewport and hop onto contained Filament sections.
+
+![A Filament dashboard with the cat sitting on top of the Orders card](assets/panel-light.png#gh-light-mode-only)
+![A Filament dashboard with the cat sitting on top of the Orders card](assets/panel-dark.png#gh-dark-mode-only)
+
+You can opt other elements in or out with data attributes:
 
 ```html
 <div data-critters-surface="sidebar-card">…</div>    <!-- a ledge with a stable logical id -->
@@ -53,6 +61,9 @@ Then give the creature a region to live in:
 ```html
 <div data-critters-region="tank" style="height: 320px"></div>
 ```
+
+![A fish swimming inside an aquarium region on a Filament page](assets/ambient-light.png#gh-light-mode-only)
+![A fish swimming inside an aquarium region on a Filament page](assets/ambient-dark.png#gh-dark-mode-only)
 
 `region()` takes a CSS selector. Without it, the creature uses the first `[data-critters-region]` element on the page, or the viewport if there isn't one.
 

@@ -15,6 +15,7 @@ npm test                # vitest unit tests (jsdom), tests/js
 npm run test:browser    # playwright, tests/browser (serves the workbench on :8765 if not running)
 node tests/browser/perf.measure.js     # manual perf counters + screenshots (starts the workbench if needed)
 node tests/browser/memory.measure.js   # manual leak + frame-interval check (--headed for a visible browser)
+composer focus          # docs screenshots (docs/assets) and share cards (art/) from focus.php; run composer build first
 ```
 
 Gotchas:
@@ -22,6 +23,7 @@ Gotchas:
 - `post-autoload-dump` purges the workbench skeleton (wipes the DB). Run `composer build` again afterwards.
 - Filament rate-limits logins to 5/minute. Browser tests sign in once in `tests/browser/auth.setup.js` and share the session.
 - After changing JS, rebuild **and** republish (`filament:assets`), or the workbench serves the stale bundle.
+- `focus.php` poses creatures through `window.Critters.runtime` (Focus forces reduced motion and freezes the clock). Regenerate screenshots after UI or sprite changes; two runs must produce identical files.
 
 ## Architecture rules
 
@@ -51,7 +53,7 @@ Gotchas:
 
 ## Workbench
 
-Six panels: `zoo` (preview any built-in land creature with `/zoo?critter=<name>`, via a `creature()` closure), `admin` (SPA + cat, collapsible sidebar), `classic` (no SPA, cat, `interactive(false)`), `plain` (SPA, no Critters), `aquarium` (ambient fish in `[data-critters-region="tank"]`), `custom` (tabby + zoomies registered from `workbench/resources/js/critters-extensions.js`, sprite served by a workbench route). `/admin/surfaces` is the surface-navigation fixture (markers, adapter section, rejected marked button, removable shelf, Livewire form).
+Seven panels: `demo` (a fixed "Acme" dashboard for Focus screenshots and share cards; no tests use it, so change it freely), `zoo` (preview any built-in land creature with `/zoo?critter=<name>`, via a `creature()` closure), `admin` (SPA + cat, collapsible sidebar), `classic` (no SPA, cat, `interactive(false)`), `plain` (SPA, no Critters), `aquarium` (ambient fish in `[data-critters-region="tank"]`), `custom` (tabby + zoomies registered from `workbench/resources/js/critters-extensions.js`, sprite served by a workbench route). `/admin/surfaces` is the surface-navigation fixture (markers, adapter section, rejected marked button, removable shelf, Livewire form).
 
 Browser-test tips: `/admin` fades `.fi-main-ctn` in, so wait for `opacity: 1` (or for the expected ledges) before measuring. Use `.critters-status`, not `getByRole('status')`, because Filament notifications also have `role=status`.
 
