@@ -141,7 +141,7 @@ composer serve          # build and serve the workbench at /admin (test@example.
 composer test           # rector, pint, phpstan, pest
 npm run build           # rebuild resources/dist
 npm test                # JS unit tests
-npm run test:browser    # browser tests against the workbench (Chromium, Firefox, WebKit)
+npm run test:browser    # browser tests against the workbench (Chromium)
 ```
 
 ## Known limitations

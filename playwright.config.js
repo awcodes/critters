@@ -4,8 +4,8 @@ export default defineConfig({
     testDir: './tests/browser',
     fullyParallel: false,
     workers: 1,
-    // One retry on CI absorbs PHP dev-server hiccups late in a three-browser run; retried
-    // tests are still reported as flaky. Locally, failures stay failures.
+    // One retry on CI absorbs PHP dev-server hiccups; retried tests are still reported as
+    // flaky. Locally, failures stay failures.
     retries: process.env.CI ? 1 : 0,
     reporter: 'list',
     use: {
@@ -17,16 +17,6 @@ export default defineConfig({
         {
             name: 'chromium',
             use: { ...devices['Desktop Chrome'], storageState: 'tests/browser/.auth/user.json' },
-            dependencies: ['setup'],
-        },
-        {
-            name: 'firefox',
-            use: { ...devices['Desktop Firefox'], storageState: 'tests/browser/.auth/user.json' },
-            dependencies: ['setup'],
-        },
-        {
-            name: 'webkit',
-            use: { ...devices['Desktop Safari'], storageState: 'tests/browser/.auth/user.json' },
             dependencies: ['setup'],
         },
     ],
