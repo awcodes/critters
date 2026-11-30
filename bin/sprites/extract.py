@@ -14,7 +14,7 @@ from PIL import Image
 
 from creatures import CREATURES, FRAME_COUNT, LAND, SHEET_ROWS
 
-BG = np.array([22, 16, 29])
+BG = np.array([14, 12, 21])
 FLOOD_TOLERANCE = 22  # colour distance treated as background when connected to the edge
 ENCLOSED_BG_TOLERANCE = 10  # enclosed pockets this close to the background are holes
 MIN_HOLE = 10  # pixels
@@ -57,11 +57,11 @@ def label(mask):
     return labels, sizes
 
 
-def frame_columns(sheet, rows, bg=BG):
+def frame_columns(sheet, rows):
     """The 14 sprites in a card row, padded into the gaps between them."""
     y0, y1 = rows
     x0, x1 = CONTENT
-    occupied = (np.abs(sheet[y0:y1, x0:x1] - bg).sum(axis=2) > 30).any(axis=0)
+    occupied = (np.abs(sheet[y0:y1, x0:x1] - BG).sum(axis=2) > 30).any(axis=0)
     runs, start = [], None
     for i, filled in enumerate(occupied):
         if filled and start is None:
@@ -80,13 +80,13 @@ def frame_columns(sheet, rows, bg=BG):
     return [tuple(r) for r in runs]
 
 
-def extract_frame(sheet, rows, cols, bg=BG):
+def extract_frame(sheet, rows, cols):
     """Cut one frame: flood-fill the background from the region edge, drop holes and marks."""
     y0, y1 = rows
     x0, x1 = cols
     region = sheet[y0:y1, x0:x1]
     h, w = region.shape[:2]
-    distance = np.abs(region - bg).sum(axis=2)
+    distance = np.abs(region - BG).sum(axis=2)
 
     background = np.zeros((h, w), bool)
     edge = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
@@ -159,8 +159,7 @@ def build_strip(name, sheet, log=print):
     creature, source = CREATURES[name], SHEET_ROWS[name]
     cell_px = creature['cell']
     grid = cell_px // 2
-    bg = np.array(source.get('bg', BG))
-    sprites = [extract_frame(sheet, source['rows'], cols, bg) for cols in frame_columns(sheet, source['rows'], bg)]
+    sprites = [extract_frame(sheet, source['rows'], cols) for cols in frame_columns(sheet, source['rows'])]
 
     # Keep the walk cycle from pulsing if the sheet drew one frame at a different size.
     metric = [np.sqrt(s.width * s.height) for s in sprites[:4]]
@@ -174,7 +173,7 @@ def build_strip(name, sheet, log=print):
 
     # One scale for every frame keeps the character the same size throughout.
     biggest = max(max(s.size) for s in sprites)
-    scale = min(0.5, (grid - 3) / biggest)
+    scale = min(source.get('scale', 0.5), (grid - 3) / biggest)
 
     strip = Image.new('RGBA', (grid * FRAME_COUNT, grid), (0, 0, 0, 0))
     for i, sprite in enumerate(sprites):

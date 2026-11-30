@@ -5,8 +5,7 @@ Rebuild the built-in creature sprites from the concept sheet.
 
 Run from the repository root. Steps:
 
-1. Extract and clean each creature's 14 frames into a palette PNG strip (from the main
-   sheet, or the sheet its `SHEET_ROWS` entry names).
+1. Extract and clean each creature's 14 frames into a palette PNG strip.
 2. Describe each strip (JSON, preview GIF) and draw a contact sheet in the work directory.
 3. Validate every strip; stop without touching the repository if any check fails.
 4. Install the strips into resources/sprites/ and regenerate resources/js/creatures/builtins.js.
@@ -19,7 +18,7 @@ import sys
 from pathlib import Path
 
 from builtins_js import render
-from creatures import CREATURES, SHEET_ROWS
+from creatures import CREATURES
 from describe import describe, write_contact_sheet, write_json, write_preview
 from extract import build_strip, load_sheet
 from validate import validate_all
@@ -39,14 +38,11 @@ def main():
 
     work = args.work
     work.mkdir(parents=True, exist_ok=True)
-    sheets = {}
+    sheet = load_sheet(args.sheet)
     strips, descriptions = {}, {}
 
     for name in CREATURES:
-        path = Path(SHEET_ROWS[name].get('sheet', args.sheet))
-        if path not in sheets:
-            sheets[path] = load_sheet(path)
-        strips[name] = strip = build_strip(name, sheets[path])
+        strips[name] = strip = build_strip(name, sheet)
         strip.save(work / f'{name}.png', optimize=True)
         descriptions[name] = data = describe(name, strip)
         write_json(data, work / f'{name}.json')

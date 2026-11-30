@@ -556,7 +556,7 @@ That they surfaced at all argues for keeping the real-browser suite as the prima
   - has its walk cycle size-normalized;
   - is saved as a 64-colour palette PNG.
 
-  Every strip passes the brief's automated checks (83 of 83). Atlas's alert marks were erased by hand from idle frames 5 and 6.
+  Every strip passes the brief's automated checks (83 of 83). Atlas's alert marks were erased by hand from idle frames 5 and 6 (no longer needed on the current sheet; see below).
 - **Runtime changes:**
   - `resources/js/creatures/builtins.js` defines all seven, generated from the strips' measured footprints. Every creature is shown at 2/3 of its source cell: 64 px, or 85 px for Atlas.
   - The plugin publishes every sprite stylesheet as `loadedOnRequest()` and links only the shown creature's stylesheet from `<head>`, so `creature()` now also accepts a closure (per request or per user).
@@ -580,7 +580,8 @@ That they surfaced at all argues for keeping the real-browser suite as the prima
 ## Post-POC: scruffy Sparky
 
 - `sparky` is now a scruffier Sparky; the original is kept as `sparky-clean` ("Clean Sparky"). Both appear in the critter picker.
-- **Source art:** the owner's updated sheet, `art/critters-sprite-sheet-scruffy.png`, adds a "Sparky (Scruffy)" card: spiky mane, tongue out, same goggles and bandana, all 14 frames. Only that card is extracted from it; every other creature, including `sparky-clean`, still comes from `art/critters-sprite-sheet.png`, and a rebuild reproduces those strips byte for byte. The later sheet is a fresh render (positions and darker background differ), so `SHEET_ROWS` entries can now name their own `sheet` and `bg`.
+- **Source art:** the owner's updated sheet replaces `art/critters-sprite-sheet.png`. It adds a "Sparky (Scruffy)" card (spiky mane, tongue out, same goggles and bandana, all 14 frames); the original Sparky card becomes `sparky-clean`.
+- **Every strip was re-extracted** from the new sheet, which is a fresh render: darker background, different card positions, smaller cards. Per-creature `scale` values keep each creature at its previous size, within ±2 px of frame height on average. The dog (about 89%) and Clean Sparky (about 94%) are slightly smaller, because their widest frames now fill the cell. The new sheet draws no alert marks on Atlas, so his erase boxes were removed. All eight strips pass validation, and the promo image is `art/critters-promo.png`.
 - **Rejected attempts:** a procedural redraw that closely followed the branded artwork didn't match the other critters' look, and a programmatic scruff of the clean strip (outline tufts, scratches, weathered colours) was superseded by the owner's art.
 
 ## Deviations from the spec

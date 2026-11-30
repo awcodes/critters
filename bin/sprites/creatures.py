@@ -1,9 +1,8 @@
 """
 Everything that describes the built-in creatures, in one place.
 
-`SHEET_ROWS` locates each creature's card on a source sheet (art/critters-sprite-sheet.png
-unless the entry names another `sheet`); `CREATURES` holds the runtime settings written
-into builtins.js.
+`SHEET_ROWS` locates each creature's card on the source sheet (art/critters-sprite-sheet.png);
+`CREATURES` holds the runtime settings written into builtins.js.
 """
 
 FRAME_COUNT = 14
@@ -29,19 +28,19 @@ CREATURES = {
     'barney': dict(title='Barney', label='Barney', kind=LAND, cell=96, speed=30, behavior='wander'),
 }
 
-# Card interiors (rows, in sheet pixels) and per-frame manual fixes.
+# Card interiors (rows, in sheet pixels) and grid scale. An entry may also take `erase`:
+# per-frame boxes in output-cell pixels, for marks the automatic filter keeps. `scale`
+# (grid pixels per sheet pixel, default 0.5) keeps each creature the size it was before the
+# sheet was re-rendered with smaller cards; the cell size still caps it.
 SHEET_ROWS = {
-    'cat': dict(rows=(121, 213)),
-    'dog': dict(rows=(227, 319)),
-    'lizard': dict(rows=(332, 416)),
-    'fish': dict(rows=(431, 513)),
-    # The scruffy Sparky is the last card of a later sheet, which has a darker background.
-    'sparky': dict(sheet='art/critters-sprite-sheet-scruffy.png', rows=(722, 826), bg=(14, 12, 21)),
-    'sparky-clean': dict(rows=(525, 609)),
-    # Idle 5-6 carry the sheet's alert marks, drawn touching the head so the automatic
-    # filter keeps them. Erase boxes are in output-cell pixels, clear of ossicones and head.
-    'atlas': dict(rows=(623, 727), erase={5: [(74, 18, 96, 39)], 6: [(74, 18, 96, 39)]}),
-    'barney': dict(rows=(742, 842)),
+    'cat': dict(rows=(111, 193), scale=0.53),
+    'dog': dict(rows=(203, 284), scale=0.505),
+    'lizard': dict(rows=(294, 366), scale=0.505),
+    'fish': dict(rows=(377, 445)),
+    'sparky-clean': dict(rows=(455, 528), scale=0.52),
+    'atlas': dict(rows=(538, 619), scale=0.615),
+    'barney': dict(rows=(629, 710), scale=0.535),
+    'sparky': dict(rows=(722, 826)),
 }
 
 # Every creature is shown at the same pixel scale.
