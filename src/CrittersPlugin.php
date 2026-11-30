@@ -91,7 +91,11 @@ class CrittersPlugin implements Plugin
             ->userMenuItems([
                 // Keyboard-accessible controls that work wherever the creature is on screen.
                 'critters-pet' => Action::make('critters-pet')
-                    ->label(fn (): string => __('critters::critters.menu.pet', ['creature' => $this->getCreatureLabel()]))
+                    // The browser may show a different creature (a person's own pick), so the
+                    // runtime rewrites this text from `strings.menuPet` once it knows which.
+                    ->label(fn (): Htmlable => new HtmlString(
+                        '<span data-critters-text="menuPet">' . e(__('critters::critters.menu.pet', ['creature' => $this->getCreatureLabel()])) . '</span>',
+                    ))
                     ->icon(Heroicon::OutlinedHeart)
                     ->alpineClickHandler('window.Critters?.pet()')
                     ->visible(fn (): bool => $this->isEnabled() && $this->isInteractive()),
@@ -289,6 +293,7 @@ class CrittersPlugin implements Plugin
                 ->all(),
             // Text the browser shows or announces; `:creature` is replaced with a label.
             'strings' => [
+                'menuPet' => __('critters::critters.menu.pet'),
                 'pickerTitle' => __('critters::critters.picker.title'),
                 'pickerClose' => __('critters::critters.picker.close'),
                 'petted' => __('critters::critters.announcements.petted'),

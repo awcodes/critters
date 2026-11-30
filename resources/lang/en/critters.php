@@ -17,7 +17,7 @@ return [
 
     // Screen-reader announcements. `:creature` is a creature's label (e.g. "the cat").
     'announcements' => [
-        'petted' => 'You petted :creature.',
+        'petted' => 'You pet :creature.',
         'hidden' => 'Critters hidden.',
         'shown' => 'Critters shown.',
         'now_showing' => 'Now showing :creature.',

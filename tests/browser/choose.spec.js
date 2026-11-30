@@ -45,6 +45,13 @@ test('a person switches critters from the user menu by keyboard', async ({ page 
     await expect(page.locator('.critters-status')).toHaveText('Now showing Sparky.')
     expect(sprites).toContain(200)
     expect(await page.evaluate(() => localStorage.getItem('critters:admin:creature'))).toBe('sparky')
+
+    // The server renders the panel default; the menu follows the pick, also after a reload.
+    const petItem = page.locator('[data-critters-text="menuPet"]')
+
+    await expect(petItem).toHaveText('Pet Sparky')
+    await page.reload()
+    await expect(petItem).toHaveText('Pet Sparky')
 })
 
 test('the choice survives reloads and SPA navigation, and stays per panel', async ({ page }) => {

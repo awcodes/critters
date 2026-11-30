@@ -62,6 +62,29 @@ describe('choosing a creature', () => {
         vi.useRealTimers()
     })
 
+    it('renames server-rendered text such as the pet menu item after the pick', () => {
+        ;({ runtime } = setup())
+        const menu = () => {
+            document.body.insertAdjacentHTML('beforeend', '<span data-critters-text="menuPet">Pet the cat</span>')
+
+            return document.querySelector('[data-critters-text="menuPet"]')
+        }
+        const strings = { ...serverConfig, strings: { menuPet: 'Caresser :creature' } }
+
+        let item = menu()
+        runtime.sync(strings)
+        expect(item.textContent).toBe('Caresser the cat')
+
+        runtime.setCreature('dog')
+        expect(item.textContent).toBe('Caresser the dog')
+
+        // A replaced <body> (SPA navigation) brings the server's text back; sync renames it.
+        document.body.innerHTML = ''
+        item = menu()
+        runtime.sync(strings)
+        expect(item.textContent).toBe('Caresser the dog')
+    })
+
     it('ignores choices the panel no longer offers', () => {
         ;({ runtime } = setup())
         localStorage.setItem('critters:admin:creature', 'sparky')
