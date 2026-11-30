@@ -134,11 +134,11 @@ export const builtInCreatures = {
         speed: 40,
         behavior: 'wander',
         hitboxes: {
-            walk: { x: 1, y: 12, width: 59, height: 51 },
-            idle: { x: 7, y: 9, width: 49, height: 53 },
-            sleep: { x: 1, y: 21, width: 59, height: 41 },
-            pet: { x: 9, y: 8, width: 47, height: 55 },
-            carried: { x: 8, y: 16, width: 48, height: 47 },
+            walk: { x: 4, y: 11, width: 56, height: 52 },
+            idle: { x: 8, y: 5, width: 48, height: 57 },
+            sleep: { x: 1, y: 19, width: 60, height: 44 },
+            pet: { x: 8, y: 7, width: 47, height: 56 },
+            carried: { x: 5, y: 11, width: 53, height: 52 },
         },
         skin: {
             className: 'critters-skin-sparky',

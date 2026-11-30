@@ -1,9 +1,9 @@
 """
 Everything that describes the built-in creatures, in one place.
 
-`SHEET_ROWS` locates each creature's card on the source sheet ("Critters Runtime Sprite
-Sheet.png"); `DERIVED` builds a creature from another one's strip instead of the sheet;
-`CREATURES` holds the runtime settings written into builtins.js.
+`SHEET_ROWS` locates each creature's card on a source sheet (art/critters-sprite-sheet.png
+unless the entry names another `sheet`); `CREATURES` holds the runtime settings written
+into builtins.js.
 """
 
 FRAME_COUNT = 14
@@ -35,16 +35,13 @@ SHEET_ROWS = {
     'dog': dict(rows=(227, 319)),
     'lizard': dict(rows=(332, 416)),
     'fish': dict(rows=(431, 513)),
+    # The scruffy Sparky is the last card of a later sheet, which has a darker background.
+    'sparky': dict(sheet='art/critters-sprite-sheet-scruffy.png', rows=(722, 826), bg=(14, 12, 21)),
     'sparky-clean': dict(rows=(525, 609)),
     # Idle 5-6 carry the sheet's alert marks, drawn touching the head so the automatic
     # filter keeps them. Erase boxes are in output-cell pixels, clear of ossicones and head.
     'atlas': dict(rows=(623, 727), erase={5: [(74, 18, 96, 39)], 6: [(74, 18, 96, 39)]}),
     'barney': dict(rows=(742, 842)),
-}
-
-# Creatures made from another creature's strip (see scruff.py), not from the sheet.
-DERIVED = {
-    'sparky': dict(source='sparky-clean', seed=7),
 }
 
 # Every creature is shown at the same pixel scale.

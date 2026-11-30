@@ -580,13 +580,12 @@ That they surfaced at all argues for keeping the real-browser suite as the prima
 ## Post-POC: scruffy Sparky
 
 - `sparky` is now a scruffier Sparky; the original is kept as `sparky-clean` ("Clean Sparky"). Both appear in the critter picker.
-- **Method:** derived, not redrawn. `bin/sprites/scruff.py` takes the clean strip and, on its 48 px grid, pushes pointed fur tufts out through the outline (never the feet), scratches a few dark ticks into the orange coat, and dulls the cream. The goggles, bandana, poses and face are unchanged. `build.py` derives it during the normal rebuild (`DERIVED` in `creatures.py`), so both strips are still byte-reproducible from the sheet.
-- **Rejected first attempt:** a procedural redraw that closely followed the branded artwork (lanky, toothy, spiky) didn't match the other critters' look. Editing the existing strip kept the family resemblance.
-- **Known trade-off:** tufts are placed per frame, so they shift slightly between frames (a hand-drawn "boil"). They could be pinned to body positions if that proves distracting.
+- **Source art:** the owner's updated sheet, `art/critters-sprite-sheet-scruffy.png`, adds a "Sparky (Scruffy)" card: spiky mane, tongue out, same goggles and bandana, all 14 frames. Only that card is extracted from it; every other creature, including `sparky-clean`, still comes from `art/critters-sprite-sheet.png`, and a rebuild reproduces those strips byte for byte. The later sheet is a fresh render (positions and darker background differ), so `SHEET_ROWS` entries can now name their own `sheet` and `bg`.
+- **Rejected attempts:** a procedural redraw that closely followed the branded artwork didn't match the other critters' look, and a programmatic scruff of the clean strip (outline tufts, scratches, weathered colours) was superseded by the owner's art.
 
 ## Deviations from the spec
 
 - Critters are not rendered on Filament auth pages (login and similar). The spec does not mention them, and a companion before sign-in adds nothing.
 - `Creatures/PlaceholderCat.php`, `Contracts/Creature.php` and `Support/CrittersConfig.php` were not created. M5 showed creature definitions belong in JavaScript (that's where they're used and validated); PHP only names the creature, environment, behavior and region, and registers the matching built-in sprite stylesheet.
 - `navigation/SurfaceGraph.js` is placement math (hop targets, support below, safe intervals) rather than a stored graph. With one transition type, computing reachable hops on demand from measured ledges was simpler and always current.
-- Firefox and WebKit were added to the browser suite. The spec asked only for "real-browser tests".
+- Firefox and WebKit were added to the browser suite (the spec asked only for "real-browser tests"), then dropped on 2026-11-30 at the owner's request: the suite and CI now run Chromium only. The fixes they prompted (the forced `transition: none`, the picker's focus restore) stay.

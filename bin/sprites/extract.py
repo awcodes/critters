@@ -57,11 +57,11 @@ def label(mask):
     return labels, sizes
 
 
-def frame_columns(sheet, rows):
+def frame_columns(sheet, rows, bg=BG):
     """The 14 sprites in a card row, padded into the gaps between them."""
     y0, y1 = rows
     x0, x1 = CONTENT
-    occupied = (np.abs(sheet[y0:y1, x0:x1] - BG).sum(axis=2) > 30).any(axis=0)
+    occupied = (np.abs(sheet[y0:y1, x0:x1] - bg).sum(axis=2) > 30).any(axis=0)
     runs, start = [], None
     for i, filled in enumerate(occupied):
         if filled and start is None:
@@ -80,13 +80,13 @@ def frame_columns(sheet, rows):
     return [tuple(r) for r in runs]
 
 
-def extract_frame(sheet, rows, cols):
+def extract_frame(sheet, rows, cols, bg=BG):
     """Cut one frame: flood-fill the background from the region edge, drop holes and marks."""
     y0, y1 = rows
     x0, x1 = cols
     region = sheet[y0:y1, x0:x1]
     h, w = region.shape[:2]
-    distance = np.abs(region - BG).sum(axis=2)
+    distance = np.abs(region - bg).sum(axis=2)
 
     background = np.zeros((h, w), bool)
     edge = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
@@ -159,7 +159,8 @@ def build_strip(name, sheet, log=print):
     creature, source = CREATURES[name], SHEET_ROWS[name]
     cell_px = creature['cell']
     grid = cell_px // 2
-    sprites = [extract_frame(sheet, source['rows'], cols) for cols in frame_columns(sheet, source['rows'])]
+    bg = np.array(source.get('bg', BG))
+    sprites = [extract_frame(sheet, source['rows'], cols, bg) for cols in frame_columns(sheet, source['rows'], bg)]
 
     # Keep the walk cycle from pulsing if the sheet drew one frame at a different size.
     metric = [np.sqrt(s.width * s.height) for s in sprites[:4]]
