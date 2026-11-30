@@ -36,7 +36,7 @@ it('has sensible defaults', function (): void {
         'region' => null,
         'interactive' => true,
         'touch' => false,
-        'choices' => ['cat', 'dog', 'lizard', 'sparky', 'atlas', 'barney'],
+        'choices' => ['cat', 'dog', 'lizard', 'sparky', 'sparky-clean', 'atlas', 'barney'],
     ])
         ->and(array_keys($config['sprites']))->toBe($config['choices'])
         ->and($config['sprites']['sparky'])->toContain('css/awcodes/critters/critters-creature-sparky.css?v=');

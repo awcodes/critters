@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs'
 import { builtInCreatures } from '../../resources/js/creatures/builtins.js'
 import { resolveAnimation, validateSkin } from '../../resources/js/runtime/skin.js'
 
-const names = ['cat', 'dog', 'lizard', 'fish', 'sparky', 'atlas', 'barney']
+const names = ['cat', 'dog', 'lizard', 'fish', 'sparky', 'sparky-clean', 'atlas', 'barney']
 
 describe('built-in creatures', () => {
-    it('ships all seven', () => {
+    it('ships all eight', () => {
         expect(Object.keys(builtInCreatures)).toEqual(names)
     })
 

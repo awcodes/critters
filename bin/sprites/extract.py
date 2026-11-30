@@ -14,7 +14,7 @@ from PIL import Image
 
 from creatures import CREATURES, FRAME_COUNT, LAND, SHEET_ROWS
 
-BG = np.array([22, 16, 29])
+BG = np.array([14, 12, 21])
 FLOOD_TOLERANCE = 22  # colour distance treated as background when connected to the edge
 ENCLOSED_BG_TOLERANCE = 10  # enclosed pockets this close to the background are holes
 MIN_HOLE = 10  # pixels
@@ -173,7 +173,7 @@ def build_strip(name, sheet, log=print):
 
     # One scale for every frame keeps the character the same size throughout.
     biggest = max(max(s.size) for s in sprites)
-    scale = min(0.5, (grid - 3) / biggest)
+    scale = min(source.get('scale', 0.5), (grid - 3) / biggest)
 
     strip = Image.new('RGBA', (grid * FRAME_COUNT, grid), (0, 0, 0, 0))
     for i, sprite in enumerate(sprites):

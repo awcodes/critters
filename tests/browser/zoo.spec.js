@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const LAND = ['cat', 'dog', 'lizard', 'sparky', 'atlas', 'barney']
+const LAND = ['cat', 'dog', 'lizard', 'sparky', 'sparky-clean', 'atlas', 'barney']
 const rt = (page, fn, arg) => page.evaluate(fn, arg)
 
 for (const name of LAND) {

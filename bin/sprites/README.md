@@ -1,6 +1,6 @@
 # Sprite pipeline
 
-Rebuilds the built-in creature sprites (`resources/sprites/*.png`) and their definitions (`resources/js/creatures/builtins.js`) from the concept sheet, `art/critters-sprite-sheet.png`. That sheet is concept art laid out in the 14-frame order. `art/` is excluded from the distributed package.
+Rebuilds the built-in creature sprites (`resources/sprites/*.png`) and their definitions (`resources/js/creatures/builtins.js`) from the concept sheet, `art/critters-sprite-sheet.png`. That sheet is concept art laid out in the 14-frame order. Its "Sparky (Scruffy)" card is `sparky`; the original "Sparky" card is `sparky-clean`. `art/` is excluded from the distributed package.
 
 The pipeline extracts and cleans the sheet's frames; it doesn't draw new artwork.
 
@@ -31,7 +31,8 @@ If any check fails, **nothing is installed**. Running it again on the same sheet
 ## Changing things
 
 - **Creature settings** (label, speed, behavior, cell size) and the frame-to-animation mapping live in `creatures.py`. Never edit `builtins.js` by hand.
-- **Manual fixes** go in `SHEET_ROWS[...]['erase']`, as boxes in output-cell pixels per frame. Atlas uses one for the alert marks the sheet draws touching his head.
+- **Size:** `SHEET_ROWS[...]['scale']` sets grid pixels per sheet pixel (default 0.5; the cell still caps it). The current sheet draws most creatures on smaller cards than the one before it, so their scales keep them at the size they were.
+- **Manual fixes** go in `SHEET_ROWS[...]['erase']`, as boxes in output-cell pixels per frame, for marks touching a creature that the automatic filter keeps. None are needed on the current sheet.
 - **A new built-in creature** needs:
   - a row on the sheet;
   - entries in `CREATURES` and `SHEET_ROWS`;

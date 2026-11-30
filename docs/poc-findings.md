@@ -556,7 +556,7 @@ That they surfaced at all argues for keeping the real-browser suite as the prima
   - has its walk cycle size-normalized;
   - is saved as a 64-colour palette PNG.
 
-  Every strip passes the brief's automated checks (83 of 83). Atlas's alert marks were erased by hand from idle frames 5 and 6.
+  Every strip passes the brief's automated checks (83 of 83). Atlas's alert marks were erased by hand from idle frames 5 and 6 (no longer needed on the current sheet; see below).
 - **Runtime changes:**
   - `resources/js/creatures/builtins.js` defines all seven, generated from the strips' measured footprints. Every creature is shown at 2/3 of its source cell: 64 px, or 85 px for Atlas.
   - The plugin publishes every sprite stylesheet as `loadedOnRequest()` and links only the shown creature's stylesheet from `<head>`, so `creature()` now also accepts a closure (per request or per user).
@@ -577,9 +577,16 @@ That they surfaced at all argues for keeping the real-browser suite as the prima
 - **Reproducible:** `bin/sprites/build.py` rebuilds every strip and `builtins.js` from the sheet. It validates before installing anything, and its output is byte-identical to the committed sprites. See `bin/sprites/README.md`.
 - **Still open:** this resolves "production artwork" from the M6 entry criteria only as far as the sheet's art goes. The motion of each animation hasn't been reviewed by eye beyond still frames and the browser tests, and a pixel artist's pass would improve frame-to-frame consistency.
 
+## Post-POC: scruffy Sparky
+
+- `sparky` is now a scruffier Sparky; the original is kept as `sparky-clean` ("Clean Sparky"). Both appear in the critter picker.
+- **Source art:** the owner's updated sheet replaces `art/critters-sprite-sheet.png`. It adds a "Sparky (Scruffy)" card (spiky mane, tongue out, same goggles and bandana, all 14 frames); the original Sparky card becomes `sparky-clean`.
+- **Every strip was re-extracted** from the new sheet, which is a fresh render: darker background, different card positions, smaller cards. Per-creature `scale` values keep each creature at its previous size, within ±2 px of frame height on average. The dog (about 89%) and Clean Sparky (about 94%) are slightly smaller, because their widest frames now fill the cell. The new sheet draws no alert marks on Atlas, so his erase boxes were removed. All eight strips pass validation, and the promo image is `art/critters-promo.png`.
+- **Rejected attempts:** a procedural redraw that closely followed the branded artwork didn't match the other critters' look, and a programmatic scruff of the clean strip (outline tufts, scratches, weathered colours) was superseded by the owner's art.
+
 ## Deviations from the spec
 
 - Critters are not rendered on Filament auth pages (login and similar). The spec does not mention them, and a companion before sign-in adds nothing.
 - `Creatures/PlaceholderCat.php`, `Contracts/Creature.php` and `Support/CrittersConfig.php` were not created. M5 showed creature definitions belong in JavaScript (that's where they're used and validated); PHP only names the creature, environment, behavior and region, and registers the matching built-in sprite stylesheet.
 - `navigation/SurfaceGraph.js` is placement math (hop targets, support below, safe intervals) rather than a stored graph. With one transition type, computing reachable hops on demand from measured ledges was simpler and always current.
-- Firefox and WebKit were added to the browser suite. The spec asked only for "real-browser tests".
+- Firefox and WebKit were added to the browser suite (the spec asked only for "real-browser tests"), then dropped on 2026-11-30 at the owner's request: the suite and CI now run Chromium only. The fixes they prompted (the forced `transition: none`, the picker's focus restore) stay.

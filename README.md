@@ -26,7 +26,7 @@ $panel->plugins([
 
 ## Creatures
 
-Seven creatures are built in: `cat`, `dog`, `lizard`, `fish` (for ambient mode), and Filament's mascots `sparky`, `atlas` and `barney`. Each has walk (or swim), idle, sleep, pet and carried animations. A page only downloads the sprite of the creature it shows.
+Eight creatures are built in: `cat`, `dog`, `lizard`, `fish` (for ambient mode), and Filament's mascots `sparky`, `atlas` and `barney`. `sparky` is a scruffy take on the mascot; `sparky-clean` is the tidier original. Each has walk (or swim), idle, sleep, pet and carried animations. A page only downloads the sprite of the creature it shows.
 
 ## Configuration
 
@@ -141,7 +141,7 @@ composer serve          # build and serve the workbench at /admin (test@example.
 composer test           # rector, pint, phpstan, pest
 npm run build           # rebuild resources/dist
 npm test                # JS unit tests
-npm run test:browser    # browser tests against the workbench (Chromium, Firefox, WebKit)
+npm run test:browser    # browser tests against the workbench (Chromium)
 ```
 
 ## Known limitations

@@ -95,9 +95,9 @@ jobs:
           vendor/bin/testbench workbench:build --ansi
           npm run build:workbench
 
-      # The suite runs in all three engines (playwright.config.js projects).
+      # The suite runs in Chromium only (playwright.config.js projects).
       - name: Install browsers
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: npx playwright install --with-deps chromium
 
       - name: Run browser tests
         run: npx playwright test

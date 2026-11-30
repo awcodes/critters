@@ -26,7 +26,7 @@ use Workbench\App\Filament\Pages\SecondPage;
 class ZooPanelProvider extends PanelProvider
 {
     /** The fish lives in the aquarium panel (ambient mode). */
-    public const array CREATURES = ['cat', 'dog', 'lizard', 'sparky', 'atlas', 'barney'];
+    public const array CREATURES = ['cat', 'dog', 'lizard', 'sparky', 'sparky-clean', 'atlas', 'barney'];
 
     public function panel(Panel $panel): Panel
     {
