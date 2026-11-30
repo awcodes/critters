@@ -2,7 +2,7 @@
 
 ## What this is
 
-Critters (`awcodes/critters`, namespace `Awcodes\Critters`) adds small animated companions to Filament 5 panels. It started as a proof of concept built to the spec in `plans/critters-agent-spec-v3.md` (local only, never committed) and is now stable. User documentation lives in `docs/` (the awcodes docs hub format: `docs/docs.yml` plus Markdown pages); keep it in step with behavior and API changes.
+Critters (`awcodes/critters`, namespace `Awcodes\Critters`) adds small animated companions to Filament 4 and 5 panels. It started as a proof of concept built to the spec in `plans/critters-agent-spec-v3.md` (local only, never committed) and is now stable. User documentation lives in `docs/` (the awcodes docs hub format: `docs/docs.yml` plus Markdown pages); keep it in step with behavior and API changes.
 
 ## Commands
 

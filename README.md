@@ -7,7 +7,7 @@ Full documentation is in [docs/](docs/index.md).
 ## Requirements
 
 - PHP 8.3+
-- Filament 5
+- Filament 4 or 5
 
 ## Installation
 
@@ -147,7 +147,7 @@ npm run test:browser    # browser tests against the workbench (Chromium)
 ## Known limitations
 
 - Touch-only devices are off by default until mobile behavior is verified.
-- Surface discovery relies on a few Filament v5 class names; see [Known limitations](docs/index.md#known-limitations) for the list.
+- Surface discovery relies on a few Filament class names; see [Known limitations](docs/index.md#known-limitations) for the list.
 
 ## License
 

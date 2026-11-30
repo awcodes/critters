@@ -5,7 +5,7 @@
  * (vendor/filament/filament/resources/js/stores/sidebar.js); it cancels interactions and
  * pauses or resumes, while lifecycle comes from the DOM.
  *
- * Surfaces and overlays: the verified Filament v5 selectors creatures may treat as
+ * Surfaces and overlays: the verified Filament v4 and v5 selectors creatures may treat as
  * ledges, the fixed chrome they must never stand under, and the open overlays they hide
  * behind. These are Filament markup details, not a documented API (see docs/index.md).
  */
