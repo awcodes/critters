@@ -9,7 +9,7 @@
         "test:browser": "playwright test"
     },
     "devDependencies": {
-        "@playwright/test": "^1.57.0",
+        "@playwright/test": "^1.65.2",
         "@tailwindcss/cli": "^4.3.5",
         "esbuild": "^0.28.2",
         "jsdom": "^31.0.1",
