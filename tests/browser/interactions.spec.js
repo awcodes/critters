@@ -287,5 +287,9 @@ test('reduced-motion users can still pet the cat without animation', async ({ pa
 
     await expect(cat(page)).toHaveAttribute('data-critters-action', 'pet')
     await expect(page.locator('.critters-heart--still')).toHaveCount(1)
+    // Filament cuts every animation to 0.01ms under reduced motion; the heart must outlive that.
+    await page.waitForTimeout(500)
+    expect(await page.locator('.critters-heart--still').count()).toBe(1)
+    await expect(page.locator('.critters-heart--still')).toHaveCount(0)
     expect(await rt(page, () => window.Critters.runtime.state)).toBe('static')
 })

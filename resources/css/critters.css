@@ -65,7 +65,9 @@
 }
 
 .critters-heart--still {
-    animation: critters-heart-still 1.2s step-end forwards;
+    /* Filament cuts animations to 0.01ms under reduced motion, and the heart is removed when
+       its animation ends. Without one, the renderer's timer removes it. */
+    animation: none;
 }
 
 @keyframes critters-heart {
@@ -77,12 +79,6 @@
     to {
         opacity: 0;
         translate: 0 -28px;
-    }
-}
-
-@keyframes critters-heart-still {
-    to {
-        opacity: 0;
     }
 }
 
